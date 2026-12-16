@@ -136,8 +136,11 @@ scatter = plt.scatter(
 cbar = plt.colorbar(scatter)
 
 cbar.set_label(
-    "Cantidad de ocurrencias"
+    "Number of keys",fontsize=30
 )
+
+# Tamaño de los números de la escala (ticks)
+cbar.ax.tick_params(labelsize=22)
 
 # ==========================================
 # Ejes
@@ -145,17 +148,18 @@ cbar.set_label(
 
 ticks = np.arange(0,256,16)
 
-labels = [f"{i:02x}" for i in ticks]
+labels = [f"0x{i:02x}" for i in ticks]
+labels2 = [f"{i:02x}" for i in ticks]
 
-plt.xticks(ticks, labels)
-plt.yticks(ticks, labels)
+plt.xticks(ticks, labels2,fontsize=18)
+plt.yticks(ticks, labels,fontsize=18)
 
-plt.xlabel("B1")
-plt.ylabel("B2")
+plt.xlabel("P1",fontsize=30)
+plt.ylabel("P2",fontsize=30)
 
-plt.title(
-    "Distribución B1-B2 de puntos fijos compartidos"
-)
+# plt.title(
+#     "B1-B2 distribution of shared periodic points",fontsize=26
+# )
 
 plt.grid(alpha=0.2)
 

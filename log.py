@@ -69,11 +69,24 @@ im = plt.imshow(
     norm=log_norm  # <-- 3. Aplicar la norma aquí
 )
 
+# plt.colorbar(im, label='Number of fixed points (log scale)',fontsize=30)
 # El colorbar tomará automáticamente la escala de 'im'
-plt.colorbar(im, label='Cantidad de puntos fijos (Escala Log)')
+cbar = plt.colorbar(im)
 
-plt.xlabel('Rounds')
-plt.ylabel('Key Byte Value')
+# Tamaño de la etiqueta principal
+cbar.set_label('Number of fixed points (log scale)', fontsize=30)
+
+# Tamaño de los números de la escala (ticks)
+cbar.ax.tick_params(labelsize=22)
+
+
+# Aumenta el tamaño con fontsize
+plt.xlabel('Rounds/Period', fontsize=30)
+plt.ylabel('Key Byte Value', fontsize=30)
+
+# Opcional: ajustar el tamaño de los números en las marcas de los ejes (ticks)
+plt.xticks(fontsize=12)
+plt.yticks(fontsize=12)
 
 # Etiquetas de rondas
 plt.xticks(
@@ -112,7 +125,7 @@ plt.yticks(
 #             )
 
 
-plt.title('Densidad de puntos fijos por llave y rondas')
+plt.title('Density of fixed points per key and round')
 
 plt.tight_layout()
 plt.show()
